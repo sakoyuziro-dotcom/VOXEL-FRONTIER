@@ -31,3 +31,5 @@ img, canvas { -webkit-user-drag:none; }
 #hotbar .hotbar-bag:active{background:#aaa}
 
 #sneakBtn[aria-pressed="true"]{background:#527c43!important;outline:2px solid #d8ffbd;color:white}
+
+.offhand-slot{margin-right:4px;font-size:10px;flex-shrink:0;color:#fff;text-shadow:1px 1px #111;outline:1px solid #777}#invHotbar .offhand-slot{margin-right:0;color:#222;text-shadow:none}
