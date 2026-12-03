@@ -61,3 +61,43 @@ img, canvas { -webkit-user-drag:none; }
 @keyframes frontier-idle{50%{transform:translateY(-3px)}}
 @media(max-height:450px){.frontier-menu{grid-template-rows:32% 1fr 6%}.frontier-brand{padding-bottom:7px}#title .frontier-brand h1{font-size:clamp(24px,7.1vw,68px);text-shadow:0 3px #777,0 6px #444,0 8px #171717,2px 9px #111}.frontier-actions{width:min(40vw,360px)}.frontier-avatar{top:37%;right:5%}.frontier-avatar svg{max-height:43vh}.frontier-avatar span{font-size:12px}.frontier-splash{font-size:clamp(13px,2.8vw,23px)}}
 @media(prefers-reduced-motion:reduce){.frontier-landscape svg,.frontier-splash,.frontier-avatar svg{animation:none}}
+
+/* Inventory: explicit grid areas avoid implicit columns when split controls are inserted. */
+#inventory .inv-shell{grid-template-areas:"lefttabs catalog work righttabs" "lefttabs hotbar hotbar righttabs" "hint hint hint split";grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:clamp(34px,7vw,60px) minmax(0,1fr) minmax(0,1fr) clamp(34px,7vw,60px)}
+#inventory #invCategories{grid-area:lefttabs}
+#inventory .inv-left{grid-area:catalog}
+#inventory .inv-right{grid-area:work}
+#inventory .inv-right-tabs{grid-area:righttabs}
+#inventory #invHotbar{grid-area:hotbar;width:min(100%,460px);min-width:0}
+#inventory #invHint{grid-area:hint;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
+#inventory #invSplit{grid-area:split;align-self:center;white-space:normal;overflow-wrap:anywhere;line-height:1.1;font-size:9px;padding:3px;min-width:0}
+#inventory #invCatalog{min-height:0;grid-auto-rows:max-content;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#inventory #invCatalog .slot{touch-action:pan-y}
+#inventory #inventoryGrid{min-height:0;grid-auto-rows:max-content}
+#inventory #recipes{overflow-y:auto;justify-content:flex-start;gap:4px;touch-action:pan-y}
+#inventory .craftwrap{flex-shrink:0}
+#inventory .slot canvas{max-width:80%;max-height:80%;object-fit:contain;pointer-events:none}
+#inventory .slot.active{outline:2px solid #fff;outline-offset:-3px;background:#b0b5a0}
+#hotbar{grid-template-columns:repeat(11,minmax(0,1fr))}
+#hotbar .slot{min-width:0;padding:0}
+@media (orientation:landscape) and (max-height:500px){
+ #inventory{padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));--inv-cell:clamp(24px,10dvh,42px)}
+ #inventory .inv-shell{width:100%;height:100%;max-width:950px;min-height:0;padding:0;gap:4px;grid-template-columns:40px minmax(0,1.2fr) minmax(0,1fr) 40px}
+ #inventory .inv-left,#inventory .inv-right{padding:4px;border-width:2px}
+ #inventory .inv-tabs{gap:3px}
+ #inventory .inv-tabs button{min-height:28px;flex:1 1 0;max-height:44px}
+ #inventory .inv-right-tabs button{flex:0 0 32px}
+ #inventory header{font-size:12px;line-height:1.1;margin:2px 0 4px}
+ #inventory #invFilters{flex-wrap:wrap;gap:2px}
+ #inventory #invFilters input[type=search]{flex:1 1 100px;width:auto;font-size:16px;height:30px;padding:3px}
+ #inventory #invFilters label{font-size:10px}
+ #inventory #invCatalog{grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:2px}
+ #inventory #inventoryGrid{grid-template-columns:repeat(9,minmax(0,1fr))}
+ #inventory .craftwrap{flex-direction:row;gap:5px;align-items:center;margin:auto 0}
+ #inventory .inv-arrow{font-size:26px;transform:rotate(-90deg)}
+ #inventory #invHotbar{width:min(100%,390px);padding:2px;border-width:2px}
+ #inventory #invHint{font-size:10px;min-height:12px}
+ #inventory #invSplit{font-size:8px;min-height:28px}
+ #inventory #armorGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:4px 0}
+ #inventory #invEquipment h3{margin:4px 0}
+}
